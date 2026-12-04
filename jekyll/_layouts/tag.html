@@ -11,18 +11,7 @@ layout: default
     {% assign posts = site.tags[page.tag] | sort: 'date' | reverse %}
     {% if posts.size > 0 %}
         {% for post in posts %}
-        <article class="post-card">
-            <div class="post-date">{{ post.date | date: site.data.translations[site.active_lang].date_format }}</div>
-            <h3 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-            <p class="post-excerpt">{{ post.excerpt }} <a href="{{ post.url | relative_url }}" class="inline-read-more">{{ site.data.translations[site.active_lang].home.read_more }}</a></p>
-            {% if post.tags %}
-            <div class="tags">
-                {% for tag in post.tags %}
-                <a href="{{ '/tags/' | append: tag | append: '/' | relative_url }}" class="tag-link">#{{ tag }}</a>
-                {% endfor %}
-            </div>
-            {% endif %}
-        </article>
+        {% include post-card.html %}
         {% endfor %}
     {% else %}
         <p>{{ site.data.translations[site.active_lang].tags.no_posts_tag }}</p>

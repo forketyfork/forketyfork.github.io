@@ -59,6 +59,7 @@ All development commands are available via `just` (run `just --list` to see all 
 - **Format Nix files**: `just format`
 - **Clean generated files**: `just clean`
 - **Environment status**: `just status` (shows setup status)
+- **Plugin tests**: `just test` (Minitest suites in `test/`, run without Bundler)
 
 ## Architecture
 
@@ -74,7 +75,8 @@ All development commands are available via `just` (run `just --list` to see all 
 ### Layout System
 - `jekyll/_layouts/default.html`: Main layout for all pages
 - `jekyll/_layouts/post.html`: Individual blog post layout
-- Styling is in the `css` folder
+- `jekyll/_includes/post-card.html`: Post card used by the home and tag pages
+- Styling is in the `css` folder. `css/custom.css` starts with the design tokens (palette and font stacks); project pages override the palette through `theme-<name>` blocks. `css/giscus-custom.css` keeps its own copy of the palette because Giscus renders in an iframe.
 
 ### Content Structure
 - `jekyll/_posts/`: Blog posts in YYYY-MM-DD-title.md format
@@ -97,8 +99,14 @@ layout: post
 title: "Post Title"
 date: YYYY-MM-DD
 tags: [tag1, tag2]
+image: /img/path/to/cover.jpg  # optional
 ---
 ```
+
+### Cover Images and Card Thumbnails
+- `image` sets the post's social card image and the thumbnail on the right side of its card in post lists (home and tag pages). Without it, the card shows a generated retro placeholder tile labeled with the first tag.
+- `jekyll/_plugins/post_thumbnails.rb` builds the thumbnails at build time with ImageMagick (provided by the Nix shell) into the Jekyll cache. They are not committed.
+- The image may live under `jekyll/img/` or the root `img/` folder (copied by webpack; run `just build` first). A missing image fails the build.
 
 ### Multilingual Posts
 The site supports English (default), German, and Russian using [jekyll-polyglot](https://github.com/untra/polyglot).
@@ -150,6 +158,7 @@ lang: de
 - **Jekyll plugin**: `jekyll/_plugins/copy_dist.rb` copies webpack output to Jekyll
 
 ### Testing & Quality
+- **Plugin tests**: `just test`, also run in CI before the Jekyll build
 - **Pre-commit hooks**: Automatically updates `gemset.nix` when `Gemfile` changes
 - **Nix flake validation**: Ensures `gemset.nix` stays in sync with `Gemfile.lock`
 

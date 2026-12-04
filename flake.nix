@@ -51,6 +51,7 @@
             (pkgs.yarn.override { nodejs = pkgs.nodejs_22; })
             pkgs.nodejs_22
             pkgs.just
+            pkgs.imagemagick # Post card thumbnails (jekyll/_plugins/post_thumbnails.rb)
           ];
 
           shellHook = ''

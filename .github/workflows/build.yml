@@ -35,6 +35,9 @@ jobs:
             yarn build || { echo "Webpack build failed"; exit 1; }
           '
 
+      - name: Plugin tests
+        run: nix develop --fallback --command just test
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
