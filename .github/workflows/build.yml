@@ -28,6 +28,9 @@ jobs:
           name: forketyfork
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
 
+      - name: Check gemset.nix matches Gemfile.lock
+        run: nix develop --fallback --command just check-gemset
+
       - name: Webpack build
         run: |
           nix develop --fallback --command bash -c '

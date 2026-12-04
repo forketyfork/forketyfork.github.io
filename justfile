@@ -29,6 +29,11 @@ test:
 deps:
     bundix --lock
 
+# Fail if gemset.nix does not match Gemfile.lock (CI runs this; Dependabot only updates Gemfile.lock)
+check-gemset:
+    bundix --quiet
+    git diff --exit-code -- gemset.nix || { echo "gemset.nix is out of sync with Gemfile.lock. Run 'just deps' and commit gemset.nix." >&2; exit 1; }
+
 # Install pre-commit hooks
 hooks:
     pre-commit install

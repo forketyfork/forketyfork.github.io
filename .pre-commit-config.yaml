@@ -5,4 +5,5 @@ repos:
         name: Update Gemfile.lock and gemset.nix
         entry: bundix --lock # Regenerate both Gemfile.lock and gemset.nix
         language: system
-        files: ^Gemfile$ # Only run on Gemfile changes
+        pass_filenames: false
+        files: ^Gemfile(\.lock)?$ # Run on Gemfile and Gemfile.lock changes
