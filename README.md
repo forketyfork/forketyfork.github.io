@@ -86,6 +86,11 @@ The site is automatically deployed via GitHub Actions when pushing to the `main`
 4. Write your post content in Markdown below the front matter
 5. Commit and push to GitHub - your post will be automatically built and published!
 
+Store post images under `jekyll/img/` and reference them with URLs such as
+`/img/my-post/cover.jpg`. Set `image` in the front matter to use the cover for
+social previews. For an image with credits, use `<figure class="post-figure">`
+with a `post-image` image and a `<figcaption>`.
+
 ## Customization
 
 - Edit `jekyll/_config.yml` to modify site settings
