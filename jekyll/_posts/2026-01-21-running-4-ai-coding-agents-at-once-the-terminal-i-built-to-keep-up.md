@@ -2,6 +2,7 @@
 title: "Running 9 AI Coding Agents at Once: The Terminal I Built to Keep Up"
 date: 2026-01-21
 tags: [AI, Agentic coding, Claude Code, Architect, Terminal]
+image: /img/architect/grid.jpg
 ---
 
 I run multiple AI coding agents simultaneously because I often need to work on several tasks at once. One agent implements a feature, another does a code review, another improves my dev setup, yet another helps me keep my Obsidian notes up to date.

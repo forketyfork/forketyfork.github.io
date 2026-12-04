@@ -21,6 +21,10 @@ serve: build
 serve-quick:
     JEKYLL_ENV=development bundle exec jekyll serve --source jekyll --host 0.0.0.0 --port 4000
 
+# Run the Jekyll plugin tests
+test:
+    for f in test/*_test.rb; do ruby "$f" || exit 1; done
+
 # Update Ruby dependencies and regenerate gemset.nix
 deps:
     bundix --lock
@@ -35,7 +39,7 @@ format:
 
 # Clean generated files
 clean:
-    rm -rf _site jekyll/dist .jekyll-cache .jekyll-metadata node_modules/.cache
+    rm -rf _site jekyll/dist .jekyll-cache jekyll/.jekyll-cache .jekyll-metadata node_modules/.cache
 
 # Build site for production (same as CI/CD pipeline)
 build-prod: build
