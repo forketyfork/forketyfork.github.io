@@ -1,10 +1,10 @@
 {%- assign t = site.data.translations[site.active_lang] -%}
+{%- comment -%} The title link stretches over the whole card (see `.post-card` in css/custom.css), so the card has a single link to the post. {%- endcomment %}
 <article class="post-card">
     <div class="post-card-body">
         <div class="post-date">{{ post.date | date: t.date_format }}</div>
         <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
         <div class="post-excerpt">{{ post.excerpt }}</div>
-        <a href="{{ post.url | relative_url }}" class="inline-read-more">{{ t.home.read_more }}</a>
         {% if post.tags %}
         <div class="tags">
             {% for tag in post.tags %}
@@ -13,8 +13,7 @@
         </div>
         {% endif %}
     </div>
-    {%- comment -%} Decorative duplicate of the title link, so it is hidden from keyboard and screen readers. {%- endcomment %}
-    <a class="post-card-thumb{% unless post.thumbnail %} post-card-thumb-placeholder{% endunless %}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <div class="post-card-thumb{% unless post.thumbnail %} post-card-thumb-placeholder{% endunless %}" aria-hidden="true">
         {%- if post.thumbnail -%}
         <img src="{{ post.thumbnail | relative_url }}" alt="" width="200" height="130" loading="lazy" decoding="async">
         {%- else -%}
@@ -22,5 +21,5 @@
         {%- unless label -%}{%- assign label = post.date | date: '%Y' -%}{%- endunless -%}
         <span>{{ label }}</span>
         {%- endif -%}
-    </a>
+    </div>
 </article>
