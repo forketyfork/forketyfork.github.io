@@ -14,7 +14,6 @@ en:
   home:
     latest_posts: "LATEST POSTS"
     no_posts: "No posts yet. Check back soon!"
-    read_more: "[read more]"
   pagination:
     previous: "← Previous"
     next: "Next →"
@@ -47,7 +46,6 @@ de:
   home:
     latest_posts: "NEUESTE BEITRÄGE"
     no_posts: "Noch keine Beiträge. Schauen Sie bald wieder vorbei!"
-    read_more: "[mehr lesen]"
   pagination:
     previous: "← Zurück"
     next: "Weiter →"
@@ -80,7 +78,6 @@ ru:
   home:
     latest_posts: "ПОСЛЕДНИЕ ЗАПИСИ"
     no_posts: "Пока нет записей. Загляните позже!"
-    read_more: "[читать далее]"
   pagination:
     previous: "← Назад"
     next: "Вперёд →"

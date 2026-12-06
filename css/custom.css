@@ -286,9 +286,11 @@ hr {
     border: 1px solid var(--border-color);
     border-radius: 12px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    position: relative;
 }
 
-.post-card:hover {
+.post-card:hover,
+.post-card:has(.post-title a:focus-visible) {
     border-color: var(--border-strong-color);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     transform: translateY(-2px);
@@ -337,10 +339,6 @@ hr {
         linear-gradient(180deg, #121733 0%, #2a1f4d 58%);
 }
 
-.post-card-thumb-placeholder:hover {
-    text-decoration: none;
-}
-
 .post-card-thumb-placeholder span {
     max-width: 100%;
     overflow: hidden;
@@ -379,6 +377,22 @@ hr {
     color: var(--primary-color);
 }
 
+/* Stretched link: the title link covers the whole card. The z-index keeps it
+   above the thumbnail image, whose hover transform puts it in its own layer. */
+.post-card .post-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Links that lead elsewhere stay clickable above the stretched link. */
+.post-card .tag-link,
+.post-card .post-excerpt a {
+    position: relative;
+    z-index: 2;
+}
+
 .post-excerpt {
     color: var(--text-color);
     font-size: 1rem;
@@ -387,17 +401,6 @@ hr {
 
 .post-excerpt p:last-child {
     margin-bottom: 0;
-}
-
-.inline-read-more {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--primary-color);
-    white-space: nowrap;
-}
-
-.inline-read-more:hover {
-    color: var(--heading-color);
 }
 
 /* Footer */
@@ -1015,10 +1018,6 @@ hr {
     .post-card-body > .post-date,
     .post-card-body > .post-title {
         grid-column: 1;
-    }
-
-    .inline-read-more {
-        justify-self: start;
     }
 
     .post-card-thumb {
