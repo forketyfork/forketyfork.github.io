@@ -84,11 +84,10 @@ All development commands are available via `just` (run `just --list` to see all 
 - `jekyll/index.html`: Homepage showing latest post
 
 ### Dependency Management
-- Ruby 3.4.3 with Jekyll 4.4.1
+- Ruby 3.4.13 with Jekyll 4.4.1
 - Nix flake manages Ruby environment and gems
 - Pre-commit hook automatically updates `gemset.nix` when `Gemfile` or `Gemfile.lock` changes
 - **Important**: After changing `Gemfile` or `Gemfile.lock`, `gemset.nix` must be regenerated (`just deps`). Dependabot PRs only update `Gemfile.lock`, so CI fails on them (`just check-gemset`) until `gemset.nix` is regenerated and committed to the PR branch
-- Gem build fixes for Nix live in the `gemConfig` override in `flake.nix`
 
 ## Blog Post Creation
 

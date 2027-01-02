@@ -57,7 +57,7 @@ A retro-styled developer blog with an 80s aesthetic, built for GitHub Pages usin
 
 ### Technology Stack
 - **Jekyll 4.4.1**: Static site generator
-- **Ruby 3.4.3**: Runtime environment
+- **Ruby 3.4.13**: Runtime environment
 - **Webpack 5**: Asset bundling and optimization
 - **Nix**: Reproducible development environment
 - **direnv**: Automatic environment loading (optional)
@@ -116,7 +116,7 @@ All development commands are managed through `just` (run `just --list` for all o
 - **Environment status**: `just status` (shows development setup status)
 
 ### Dependencies
-- Ruby 3.4.3 with Jekyll 4.4.1
+- Ruby 3.4.13 with Jekyll 4.4.1
 - Node.js with Webpack 5 for asset bundling
 - Nix flake manages the complete development environment
 - Pre-commit hooks automatically update `gemset.nix` when `Gemfile` or `Gemfile.lock` changes
